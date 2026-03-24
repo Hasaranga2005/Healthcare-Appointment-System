@@ -1,0 +1,140 @@
+﻿@{
+    ViewData["Title"] = "Manage Doctors";
+    Layout = "_AdminLayout";
+}
+
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold text-dark">
+            <i class="bi bi-hospital me-2 text-primary"></i> Manage Doctors
+        </h2>
+        <button class="btn btn-primary shadow-sm">
+            <i class="bi bi-plus-circle me-2"></i> Add Doctor
+        </button>
+    </div>
+
+    <div class="row mb-3">
+        <div class="col-md-4 mb-2">
+            <div class="input-group">
+                <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+                <input type="text" class="form-control" placeholder="Search by name, email, or specialty...">
+            </div>
+        </div>
+        <div class="col-md-3 mb-2">
+            <select class="form-select">
+                <option selected>All Specialties</option>
+                <option>Cardiology</option>
+                <option>Neurology</option>
+                <option>Pediatrics</option>
+                <option>Dermatology</option>
+            </select>
+        </div>
+        <div class="col-md-3 mb-2">
+            <select class="form-select">
+                <option selected>Status</option>
+                <option>Active</option>
+                <option>Inactive</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body">
+            <table class="table table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th scope="col"># <i class="bi bi-chevron-expand small text-muted"></i></th>
+                        <th scope="col">Doctor</th>
+                        <th scope="col">Specialty</th>
+                        <th scope="col">Email</th>
+                        <th scope="col">Phone</th>
+                        <th scope="col">Status</th>
+                        <th scope="col">Role</th>
+                        <th scope="col" class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <img src="https://i.pravatar.cc/40?img=1" class="rounded-circle me-2" width="40" height="40" alt="doctor" />
+                                <div>
+                                    <div class="fw-semibold">Dr. Emily Carter</div>
+                                    <small class="text-muted">ID: DOC-1023</small>
+                                </div>
+                            </div>
+                        </td>
+                        <td>Cardiology</td>
+                        <td>emily.carter@hospital.com</td>
+                        <td>+1 555-123-4567</td>
+                        <td><span class="badge bg-success px-3 py-2">Active</span></td>
+                        <td><span class="badge bg-info text-dark px-3 py-2">Senior Consultant</span></td>
+                        <td class="text-end">
+                            <button class="btn btn-sm btn-outline-info me-1" title="View"><i class="bi bi-eye"></i></button>
+                            <button class="btn btn-sm btn-outline-warning me-1" title="Edit"><i class="bi bi-pencil-square"></i></button>
+                            <button class="btn btn-sm btn-outline-danger" title="Delete"><i class="bi bi-trash"></i></button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <img src="https://i.pravatar.cc/40?img=2" class="rounded-circle me-2" width="40" height="40" alt="doctor" />
+                                <div>
+                                    <div class="fw-semibold">Dr. John Smith</div>
+                                    <small class="text-muted">ID: DOC-2044</small>
+                                </div>
+                            </div>
+                        </td>
+                        <td>Neurology</td>
+                        <td>john.smith@hospital.com</td>
+                        <td>+1 555-987-6543</td>
+                        <td><span class="badge bg-danger px-3 py-2">Inactive</span></td>
+                        <td><span class="badge bg-secondary px-3 py-2">Visiting</span></td>
+                        <td class="text-end">
+                            <button class="btn btn-sm btn-outline-info me-1" title="View"><i class="bi bi-eye"></i></button>
+                            <button class="btn btn-sm btn-outline-warning me-1" title="Edit"><i class="bi bi-pencil-square"></i></button>
+                            <button class="btn btn-sm btn-outline-danger" title="Delete"><i class="bi bi-trash"></i></button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <img src="https://i.pravatar.cc/40?img=3" class="rounded-circle me-2" width="40" height="40" alt="doctor" />
+                                <div>
+                                    <div class="fw-semibold">Dr. Sophia Lee</div>
+                                    <small class="text-muted">ID: DOC-3145</small>
+                                </div>
+                            </div>
+                        </td>
+                        <td>Pediatrics</td>
+                        <td>sophia.lee@hospital.com</td>
+                        <td>+1 555-654-3210</td>
+                        <td><span class="badge bg-success px-3 py-2">Active</span></td>
+                        <td><span class="badge bg-primary px-3 py-2">Head of Department</span></td>
+                        <td class="text-end">
+                            <button class="btn btn-sm btn-outline-info me-1" title="View"><i class="bi bi-eye"></i></button>
+                            <button class="btn btn-sm btn-outline-warning me-1" title="Edit"><i class="bi bi-pencil-square"></i></button>
+                            <button class="btn btn-sm btn-outline-danger" title="Delete"><i class="bi bi-trash"></i></button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="d-flex justify-content-between align-items-center mt-3">
+                <small class="text-muted">Showing 1 to 3 of 50 entries</small>
+                <nav>
+                    <ul class="pagination pagination-sm mb-0">
+                        <li class="page-item disabled"><a class="page-link">Prev</a></li>
+                        <li class="page-item active"><a class="page-link">1</a></li>
+                        <li class="page-item"><a class="page-link">2</a></li>
+                        <li class="page-item"><a class="page-link">3</a></li>
+                        <li class="page-item"><a class="page-link">Next</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+</div>

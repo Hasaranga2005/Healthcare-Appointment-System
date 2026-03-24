@@ -1,0 +1,138 @@
+﻿@{
+    ViewData["Title"] = "Doctor Dashboard";
+    Layout = "~/Views/Shared/_DoctorLayout.cshtml";
+}
+
+<div class="container-fluid">
+    <div class="card shadow-sm mb-4 border-0 rounded-3">
+        <div class="card-body d-flex align-items-center justify-content-between">
+            <div class="d-flex align-items-center">
+                <img src="/images/doctor-profile.jpg" class="rounded-circle me-3" width="70" height="70" alt="Doctor" />
+                <div>
+                    <h4 class="fw-bold mb-1">Welcome Dr. John Smith</h4>
+                    <p class="text-muted mb-0">Cardiologist | Mercy Hospital</p>
+                    <small class="text-muted">Today is @DateTime.Now.ToString("dddd, MMM dd, yyyy")</small>
+                </div>
+            </div>
+            <div>
+                <span class="badge bg-success me-2 p-2">5 Appointments Today</span>
+                <span class="badge bg-primary p-2">12 Patients This Week</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 rounded-3 p-3 text-center">
+                <i class="bi bi-calendar-check fs-2 text-primary"></i>
+                <h6 class="mt-2">Upcoming Appointments</h6>
+                <h4 class="fw-bold">8</h4>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 rounded-3 p-3 text-center">
+                <i class="bi bi-hourglass-split fs-2 text-warning"></i>
+                <h6 class="mt-2">Pending</h6>
+                <h4 class="fw-bold">3</h4>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 rounded-3 p-3 text-center">
+                <i class="bi bi-check-circle fs-2 text-success"></i>
+                <h6 class="mt-2">Completed</h6>
+                <h4 class="fw-bold">20</h4>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 rounded-3 p-3 text-center">
+                <i class="bi bi-x-circle fs-2 text-danger"></i>
+                <h6 class="mt-2">Cancelled</h6>
+                <h4 class="fw-bold">2</h4>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="card shadow-sm border-0 rounded-3 h-100">
+                <div class="card-header bg-white border-0">
+                    <h5 class="fw-bold mb-0">Upcoming Appointments</h5>
+                </div>
+                <div class="card-body">
+                    <table class="table align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Patient</th>
+                                <th>Date & Time</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><img src="/images/patient1.jpg" class="rounded-circle me-2" width="40" height="40" /> Robert Johnson</td>
+                                <td>Jun 12, 2025 | 10:30 AM</td>
+                                <td><span class="badge bg-success">Confirmed</span></td>
+                                <td><a href="#" class="btn btn-sm btn-outline-primary">View</a></td>
+                            </tr>
+                            <tr>
+                                <td><img src="/images/patient2.jpg" class="rounded-circle me-2" width="40" height="40" /> Sarah Williams</td>
+                                <td>Jun 12, 2025 | 11:15 AM</td>
+                                <td><span class="badge bg-warning text-dark">Pending</span></td>
+                                <td><a href="#" class="btn btn-sm btn-outline-primary">View</a></td>
+                            </tr>
+                            <tr>
+                                <td><img src="/images/patient3.jpg" class="rounded-circle me-2" width="40" height="40" /> Michael Brown</td>
+                                <td>Jun 12, 2025 | 2:00 PM</td>
+                                <td><span class="badge bg-success">Confirmed</span></td>
+                                <td><a href="#" class="btn btn-sm btn-outline-primary">View</a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="text-end">
+                        <a href="/Doctor/Appointments" class="btn btn-link">View All</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card shadow-sm border-0 rounded-3 h-100">
+                <div class="card-header bg-white border-0">
+                    <h5 class="fw-bold mb-0">Quick Actions</h5>
+                </div>
+                <div class="card-body d-grid gap-3">
+                    <a href="#" class="btn btn-primary"><i class="bi bi-journal-plus me-2"></i> Add Consultation Note</a>
+                    <a href="#" class="btn btn-success"><i class="bi bi-prescription me-2"></i> Write Prescription</a>
+                    <a href="#" class="btn btn-info text-white"><i class="bi bi-camera-video me-2"></i> Start Video Call</a>
+                    <a href="#" class="btn btn-secondary"><i class="bi bi-folder2-open me-2"></i> View Patient Files</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0 rounded-3 mt-4">
+        <div class="card-header bg-white border-0">
+            <h5 class="fw-bold mb-0">Recent Activity</h5>
+        </div>
+        <div class="card-body">
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item"><i class="bi bi-check-circle text-success me-2"></i> Consultation note added for <b>Robert Johnson</b>.</li>
+                <li class="list-group-item"><i class="bi bi-prescription text-primary me-2"></i> Prescription written for <b>Sarah Williams</b>.</li>
+                <li class="list-group-item"><i class="bi bi-calendar-plus text-warning me-2"></i> New appointment scheduled with <b>Michael Brown</b>.</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        .card {
+            border-radius: 12px;
+        }
+
+        .table th {
+            font-weight: 600;
+        }
+    </style>
+}

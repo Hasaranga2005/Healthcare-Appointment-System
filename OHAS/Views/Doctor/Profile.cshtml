@@ -1,0 +1,140 @@
+﻿@model OHAS.Models.Doctor
+@{
+    ViewData["Title"] = "Doctor Profile";
+    Layout = "~/Views/Shared/_DoctorLayout.cshtml";
+}
+
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold">Doctor Profile</h2>
+        <a href="#" class="btn btn-primary btn-lg"><i class="bi bi-pencil-square me-2"></i>Edit Profile</a>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-4">
+            <div class="card shadow-sm p-4 text-center">
+                <img src="https://via.placeholder.com/120" class="rounded-circle mb-3" alt="Doctor Profile" />
+                <h4 class="fw-bold">@Model.FirstName @Model.LastName</h4>
+                <p class="text-muted mb-1">Specialty: @Model.Specialty</p>
+                <p class="text-muted">Email: @Model.User?.Email</p>
+
+                <hr />
+
+                <div class="d-flex justify-content-around mt-3">
+                    <div>
+                        <h5 class="fw-bold text-primary">120</h5>
+                        <small class="text-muted">Patients</small>
+                    </div>
+                    <div>
+                        <h5 class="fw-bold text-success">85%</h5>
+                        <small class="text-muted">Success Rate</small>
+                    </div>
+                    <div>
+                        <h5 class="fw-bold text-warning">15</h5>
+                        <small class="text-muted">Follow-ups</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card shadow-sm mt-4 p-3">
+                <h5 class="mb-3">Quick Actions</h5>
+                <div class="d-grid gap-2">
+                    <a href="#" class="btn btn-outline-primary"><i class="bi bi-person-plus me-2"></i>Add Patient</a>
+                    <a href="#" class="btn btn-outline-success"><i class="bi bi-file-medical me-2"></i>View Appointments</a>
+                    <a href="#" class="btn btn-outline-warning"><i class="bi bi-prescription me-2"></i>Prescriptions</a>
+                    <a href="#" class="btn btn-outline-info"><i class="bi bi-chat-left-text me-2"></i>Messages</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-8">
+            <div class="card shadow-sm p-4 mb-4">
+                <h5 class="fw-bold mb-3">Recent Activity</h5>
+                <ul class="timeline-list">
+                    <li>
+                        <span class="timeline-dot bg-success"></span>
+                        <div>
+                            <p class="mb-1"><strong>Appointment:</strong> John Doe | <small>Today</small></p>
+                            <small class="text-muted">Completed routine checkup</small>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="timeline-dot bg-primary"></span>
+                        <div>
+                            <p class="mb-1"><strong>Prescription:</strong> Jane Smith | <small>Yesterday</small></p>
+                            <small class="text-muted">Prescribed Amoxicillin</small>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="timeline-dot bg-warning"></span>
+                        <div>
+                            <p class="mb-1"><strong>Follow-up:</strong> Mike Brown | <small>2 days ago</small></p>
+                            <small class="text-muted">Scheduled follow-up consultation</small>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="timeline-dot bg-danger"></span>
+                        <div>
+                            <p class="mb-1"><strong>Message:</strong> Patient Inquiry | <small>3 days ago</small></p>
+                            <small class="text-muted">Responded to patient question</small>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="card shadow-sm p-4">
+                <h5 class="fw-bold mb-3">About</h5>
+                <p class="text-muted">
+                    Dr. @Model.FirstName @Model.LastName is a highly skilled physician specializing in @Model.Specialty.
+                    Committed to providing exceptional patient care and improving patient outcomes through evidence-based practices.
+                    Passionate about continuous learning and adopting the latest medical technologies.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        .timeline-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+            .timeline-list li {
+                position: relative;
+                padding-left: 30px;
+                margin-bottom: 20px;
+            }
+
+        .timeline-dot {
+            position: absolute;
+            left: 0;
+            top: 5px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+        }
+
+            .timeline-dot.bg-success {
+                background: #28a745;
+            }
+
+            .timeline-dot.bg-primary {
+                background: #0d6efd;
+            }
+
+            .timeline-dot.bg-warning {
+                background: #ffc107;
+            }
+
+            .timeline-dot.bg-danger {
+                background: #dc3545;
+            }
+    </style>
+}
+
+@section Scripts {
+    <script>
+    </script>
+}

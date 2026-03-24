@@ -1,0 +1,224 @@
+﻿@{
+    ViewData["Title"] = "My Profile";
+    Layout = "~/Views/Shared/_PatientLayout.cshtml";
+}
+
+<div class="container py-5">
+    <div class="card shadow-lg mb-4 profile-header border-0">
+        <div class="cover-photo"></div>
+        <div class="card-body text-center">
+            <div class="profile-pic-wrapper">
+                <div class="profile-pic-container">
+                    <img id="profileImage" src="/images/patient1.jpg"
+                         class="rounded-circle profile-pic" alt="Profile" />
+                    <div class="overlay">
+                        <i class="bi bi-camera-fill"></i>
+                    </div>
+                    <input type="file" id="profileUpload" accept="image/*" hidden />
+                </div>
+            </div>
+            <h4 class="fw-bold mt-3">John Doe</h4>
+            <p class="text-muted mb-1">Patient</p>
+            <div class="d-flex justify-content-center gap-3">
+                <span><i class="bi bi-calendar-check text-primary"></i> 12 Appointments</span>
+                <span><i class="bi bi-credit-card text-success"></i> 5 Payments</span>
+                <span><i class="bi bi-chat-left-dots text-warning"></i> 3 Feedbacks</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-8">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <h5 class="fw-bold mb-3">Personal Information</h5>
+                    <form>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Full Name</label>
+                                <input type="text" class="form-control" value="John Doe" />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Email</label>
+                                <input type="email" class="form-control" value="johndoe@email.com" />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Phone</label>
+                                <input type="text" class="form-control" value="+1 987 654 3210" />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Gender</label>
+                                <select class="form-select">
+                                    <option selected>Male</option>
+                                    <option>Female</option>
+                                    <option>Other</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Date of Birth</label>
+                                <input type="date" class="form-control" value="1995-06-15" />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Address</label>
+                                <input type="text" class="form-control" value="123 Main Street, New York" />
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary mt-3">Save Changes</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-body">
+                    <h5 class="fw-bold mb-3">Change Password</h5>
+                    <form>
+                        <div class="mb-3">
+                            <label class="form-label">Current Password</label>
+                            <input type="password" class="form-control" />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">New Password</label>
+                            <div class="input-group">
+                                <input type="password" class="form-control password-input" />
+                                <button type="button" class="btn btn-outline-secondary toggle-pass">
+                                    <i class="bi bi-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Confirm Password</label>
+                            <input type="password" class="form-control" />
+                        </div>
+                        <button type="submit" class="btn btn-warning w-100">Update Password</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="card shadow-sm border-0">
+                <div class="card-body text-center">
+                    <h6 class="fw-bold text-danger mb-3">Danger Zone</h6>
+                    <button class="btn btn-outline-danger w-100 mb-2">
+                        <i class="bi bi-trash"></i> Delete Account
+                    </button>
+                    <button class="btn btn-outline-secondary w-100">
+                        <i class="bi bi-box-arrow-right"></i> Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        .cover-photo {
+            background: url('/images/hospital-banner.jpg') center/cover no-repeat;
+            height: 120px;
+            border-radius: 10px 10px 0 0;
+        }
+
+        .profile-pic-wrapper {
+            position: relative;
+            display: inline-block;
+        }
+
+        .profile-pic-container {
+            position: relative;
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 5px solid transparent;
+            background: linear-gradient(135deg, #3a57e8, #00c6ff) border-box;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+            .profile-pic-container:hover {
+                transform: scale(1.05);
+                box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+            }
+
+        .profile-pic {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .overlay {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 40%;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .profile-pic-container:hover .overlay {
+            opacity: 1;
+        }
+
+        .overlay i {
+            pointer-events: none;
+        }
+
+
+        .upload-btn {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            border-radius: 50%;
+            padding: 6px;
+        }
+
+        .card {
+            border-radius: 12px;
+        }
+
+        .toggle-pass {
+            border: none;
+        }
+    </style>
+}
+
+@section Scripts {
+    <script>
+        document.querySelector(".profile-pic-container").addEventListener("click", () => {
+            document.getElementById("profileUpload").click();
+        });
+
+        document.getElementById("profileUpload").addEventListener("change", function () {
+            const file = this.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = e => {
+                    document.getElementById("profileImage").src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        document.querySelectorAll('.toggle-pass').forEach(btn => {
+            btn.addEventListener('click', function () {
+                let input = this.parentElement.querySelector('.password-input');
+                let icon = this.querySelector('i');
+                if (input.type === "password") {
+                    input.type = "text";
+                    icon.classList.replace("bi-eye", "bi-eye-slash");
+                } else {
+                    input.type = "password";
+                    icon.classList.replace("bi-eye-slash", "bi-eye");
+                }
+            });
+        });
+    </script>
+}

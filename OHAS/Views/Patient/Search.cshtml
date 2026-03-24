@@ -1,0 +1,19 @@
+﻿@model IEnumerable<OHAS.Models.Doctor>
+@{
+    ViewData["Title"] = "Find Doctors";
+}
+<h2 class="fw-bold mb-3">Find a Doctor</h2>
+
+<div class="row g-3">
+    @foreach (var d in Model)
+    {
+        <div class="col-md-4">
+            <div class="card shadow-sm p-3 h-100">
+                <h5 class="fw-bold">@($"{d.FirstName} {d.LastName}")</h5>
+                <a asp-action="Book" asp-route-doctorId="@d.DoctorId" asp-route-patientId="1" class="btn btn-sm btn-primary mt-2">
+                    <i class="bi bi-calendar-plus"></i> Book
+                </a>
+            </div>
+        </div>
+    }
+</div>

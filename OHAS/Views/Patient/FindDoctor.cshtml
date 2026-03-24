@@ -1,0 +1,119 @@
+﻿@{
+    ViewData["Title"] = "Find a Doctor";
+    Layout = "~/Views/Shared/_PatientLayout.cshtml";
+}
+
+<div class="container py-5">
+    <div class="text-center mb-5">
+        <h2 class="fw-bold">Find the Right Doctor for You</h2>
+        <p class="text-muted">Search our network of qualified healthcare professionals to find the perfect match for your needs</p>
+    </div>
+
+    <div class="card shadow-sm p-4 mb-4">
+        <form class="row g-3 align-items-end">
+            <div class="col-md-5">
+                <label class="form-label">Search</label>
+                <input type="text" class="form-control" placeholder="Doctor name, specialty, condition..." />
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Specialty</label>
+                <select class="form-select">
+                    <option>All Specialties</option>
+                    <option>Cardiologist</option>
+                    <option>Dermatologist</option>
+                    <option>Pediatrician</option>
+                    <option>Orthopedic</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Location</label>
+                <input type="text" class="form-control" placeholder="City, State" />
+            </div>
+            <div class="col-md-1 d-grid">
+                <button class="btn btn-primary">Search</button>
+            </div>
+            <div class="col-12">
+                <div class="form-check mt-2">
+                    <input class="form-check-input" type="checkbox" id="availableToday" />
+                    <label class="form-check-label" for="availableToday">
+                        Available Today
+                    </label>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <h4 class="fw-semibold mb-4">Available Doctors</h4>
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card doctor-card shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex align-items-center mb-3">
+                        <img src="/images/doctor1.jpg" class="rounded-circle me-3" width="60" height="60" alt="Doctor" />
+                        <div>
+                            <h6 class="mb-0 fw-bold">Dr. Sarah Johnson</h6>
+                            <small class="text-primary">Cardiologist</small><br />
+                            <small class="text-muted">New York, NY</small>
+                        </div>
+                    </div>
+                    <ul class="list-unstyled small mb-3">
+                        <li><i class="bi bi-mortarboard"></i> MD, Harvard Medical School</li>
+                        <li><i class="bi bi-star-fill text-warning"></i> 4.9 (123 reviews)</li>
+                        <li><i class="bi bi-clock"></i> 15 years experience</li>
+                    </ul>
+                    <p class="text-muted small mb-2">Next available: <strong>Today, 3:00 PM</strong></p>
+                    <a href="#" class="btn btn-outline-primary w-100">Book Appointment</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card doctor-card shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex align-items-center mb-3">
+                        <img src="/images/doctor2.jpg" class="rounded-circle me-3" width="60" height="60" alt="Doctor" />
+                        <div>
+                            <h6 class="mb-0 fw-bold">Dr. Michael Chen</h6>
+                            <small class="text-primary">Dermatologist</small><br />
+                            <small class="text-muted">Los Angeles, CA</small>
+                        </div>
+                    </div>
+                    <ul class="list-unstyled small mb-3">
+                        <li><i class="bi bi-mortarboard"></i> MD, Stanford University</li>
+                        <li><i class="bi bi-star-fill text-warning"></i> 4.8 (96 reviews)</li>
+                        <li><i class="bi bi-clock"></i> 12 years experience</li>
+                    </ul>
+                    <p class="text-muted small mb-2">Next available: <strong>Tomorrow, 10:30 AM</strong></p>
+                    <a href="#" class="btn btn-outline-primary w-100">Book Appointment</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <nav class="d-flex justify-content-center mt-5">
+        <ul class="pagination">
+            <li class="page-item disabled"><a class="page-link" href="#">Previous</a></li>
+            <li class="page-item active"><a class="page-link" href="#">1</a></li>
+            <li class="page-item"><a class="page-link" href="#">2</a></li>
+            <li class="page-item"><a class="page-link" href="#">3</a></li>
+            <li class="page-item"><a class="page-link" href="#">Next</a></li>
+        </ul>
+    </nav>
+</div>
+
+@section Styles {
+    <style>
+        .doctor-card {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+            .doctor-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+            }
+
+            .doctor-card img {
+                object-fit: cover;
+            }
+    </style>
+}

@@ -1,0 +1,119 @@
+﻿@model IEnumerable<OHAS.Models.Prescription>
+@using System.Linq
+@{
+    ViewData["Title"] = "Prescriptions";
+    Layout = "~/Views/Shared/_DoctorLayout.cshtml";
+}
+
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold">Prescriptions Timeline</h2>
+        <input type="text" class="form-control w-25" id="prescriptionSearch" placeholder="🔍 Search prescriptions..." />
+    </div>
+
+    <div class="timeline">
+        @foreach (var p in Model.OrderByDescending(x => x.IssuedAt))
+        {
+            int durationDays = 0;
+            if (!string.IsNullOrEmpty(p.Duration))
+            {
+                var numericPart = new string(p.Duration.Where(char.IsDigit).ToArray());
+                int.TryParse(numericPart, out durationDays);
+            }
+
+            var expirationDate = p.IssuedAt.AddDays(durationDays);
+            var status = DateTime.Now <= expirationDate ? "Active" : "Expired";
+            var statusClass = status == "Active" ? "bg-success" : "bg-danger";
+
+            var patientName = p.Patient != null ? $"{p.Patient.FirstName} {p.Patient.LastName}" : "N/A";
+            var doctorName = p.Doctor != null ? $"{p.Doctor.FirstName} {p.Doctor.LastName}" : "N/A";
+
+            <div class="timeline-card shadow mb-4 p-4 position-relative">
+                <span class="timeline-dot @statusClass"></span>
+                <div class="d-flex justify-content-between flex-wrap">
+                    <div>
+                        <h5>@patientName</h5>
+                        <p class="text-muted mb-1">Doctor: @doctorName</p>
+                        <p class="text-muted mb-0">Issued: @p.IssuedAt.ToString("MMM dd, yyyy") | Status: <span class="@statusClass text-white px-2 rounded">@status</span></p>
+                    </div>
+                    <div class="mt-2 mt-md-0">
+                        <span class="badge bg-primary">@p.Medication</span>
+                        <span class="badge bg-info">@p.DosageInstructions</span>
+                        <span class="badge bg-warning text-dark">@p.Duration</span>
+                    </div>
+                </div>
+                <hr />
+                <p><strong>Notes:</strong> @p.Notes</p>
+            </div>
+        }
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        .timeline {
+            position: relative;
+            padding-left: 20px;
+            border-left: 3px solid #dee2e6;
+        }
+
+        .timeline-card {
+            position: relative;
+            background: #fff;
+            border-radius: 8px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            padding: 1.25rem;
+        }
+
+            .timeline-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            }
+
+        .timeline-dot {
+            position: absolute;
+            left: -11px;
+            top: 20px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 3px solid #fff;
+            z-index: 1;
+        }
+
+            .timeline-dot.bg-success {
+                background: #28a745;
+            }
+
+            .timeline-dot.bg-danger {
+                background: #dc3545;
+            }
+
+        .media (max-width: 768px) {
+            .timeline-card
+
+        {
+            flex-direction: column;
+            padding: 1rem;
+        }
+
+        .timeline-dot {
+            top: 10px;
+            left: -10px;
+        }
+
+
+        }
+    </style>
+}
+
+@section Scripts {
+    <script>
+        document.getElementById("prescriptionSearch").addEventListener("keyup", function () {
+            var value = this.value.toLowerCase();
+            document.querySelectorAll(".timeline-card").forEach(function(card){
+                card.style.display = card.textContent.toLowerCase().includes(value) ? "" : "none";
+            });
+        });
+    </script>
+}

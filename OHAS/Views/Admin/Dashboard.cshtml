@@ -1,0 +1,117 @@
+﻿@{
+    ViewData["Title"] = "Admin Dashboard";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container-fluid py-5">
+    <div class="d-flex justify-content-between align-items-center mb-5">
+        <div>
+            <h1 class="fw-bold display-5">Welcome, Admin 👋</h1>
+            <p class="text-muted fs-5">Here’s an overview of the system performance and activity.</p>
+        </div>
+        <button class="btn btn-danger px-4 py-2 shadow">
+            <i class="bi bi-box-arrow-right"></i> Logout
+        </button>
+    </div>
+
+    <div class="row g-4 mb-5">
+        <div class="col-md-3">
+            <div class="card shadow border-0 rounded-4 text-center p-4">
+                <h2 class="fw-bold text-primary">15</h2>
+                <p class="mb-0 text-muted">Total Users</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow border-0 rounded-4 text-center p-4">
+                <h2 class="fw-bold text-success">7</h2>
+                <p class="mb-0 text-muted">Registered Doctors</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow border-0 rounded-4 text-center p-4">
+                <h2 class="fw-bold text-warning">8</h2>
+                <p class="mb-0 text-muted">Patients</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow border-0 rounded-4 text-center p-4">
+                <h2 class="fw-bold text-danger">31</h2>
+                <p class="mb-0 text-muted">Appointments</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="card shadow border-0 rounded-4 p-4">
+                <h4 class="fw-bold mb-3">📊 Appointment Trends</h4>
+                <canvas id="appointmentsChart" height="120"></canvas>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card shadow border-0 rounded-4 p-4">
+                <h4 class="fw-bold mb-3">🕒 Recent Activity</h4>
+                <ul class="timeline list-unstyled">
+                    <li><span class="badge bg-primary">New</span> Patient John Doe registered</li>
+                    <li><span class="badge bg-success">Update</span> Dr. Smith added a prescription</li>
+                    <li><span class="badge bg-warning">Note</span> Consultation note created</li>
+                    <li><span class="badge bg-danger">Alert</span> 2 failed login attempts</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mt-4">
+        <div class="col-md-12">
+            <div class="card shadow border-0 rounded-4 p-4">
+                <h4 class="fw-bold mb-3">🖥️ System Health</h4>
+                <div class="d-flex justify-content-between text-muted">
+                    <p>Server Status: <span class="text-success fw-bold">Online</span></p>
+                    <p>DB Connections: <span class="fw-bold">15 active</span></p>
+                    <p>Last Backup: <span class="fw-bold">2 hrs ago</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        .timeline li {
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .timeline .badge {
+            margin-right: 0.5rem;
+        }
+    </style>
+}
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        var ctx = document.getElementById('appointmentsChart').getContext('2d');
+        var appointmentsChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+                datasets: [{
+                    label: "Appointments",
+                    data: [12, 19, 9, 15, 22, 17, 10],
+                    borderColor: "rgba(54, 162, 235, 1)",
+                    backgroundColor: "rgba(54, 162, 235, 0.2)",
+                    fill: true,
+                    tension: 0.3,
+                    borderWidth: 3,
+                    pointRadius: 5
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { display: true } }
+            }
+        });
+    </script>
+}

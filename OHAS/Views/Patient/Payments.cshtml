@@ -1,0 +1,158 @@
+﻿@{
+    ViewData["Title"] = "Payments";
+    Layout = "~/Views/Shared/_PatientLayout.cshtml";
+}
+
+<div class="container py-5">
+    <div class="text-center mb-5">
+        <h2 class="fw-bold text-primary">My Payments</h2>
+        <p class="text-muted">Track your bills, payments, and download invoices securely</p>
+    </div>
+
+    <div class="row g-4 mb-5">
+        <div class="col-md-4">
+            <div class="card summary-card shadow-sm text-center p-4 h-100">
+                <i class="bi bi-wallet2 display-6 text-primary mb-3"></i>
+                <h6 class="fw-bold">Total Paid</h6>
+                <h4 class="fw-bold text-success">LKR 45,200</h4>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card summary-card shadow-sm text-center p-4 h-100">
+                <i class="bi bi-exclamation-triangle display-6 text-warning mb-3"></i>
+                <h6 class="fw-bold">Outstanding</h6>
+                <h4 class="fw-bold text-danger">LKR 5,000</h4>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card summary-card shadow-sm text-center p-4 h-100">
+                <i class="bi bi-receipt display-6 text-info mb-3"></i>
+                <h6 class="fw-bold">Recent Payment</h6>
+                <h4 class="fw-bold">LKR 3,000</h4>
+                <p class="text-muted small mb-0">Aug 18, 2025</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm p-4 mb-4">
+        <form class="row g-3">
+            <div class="col-md-4">
+                <label class="form-label">Search by Doctor / Appointment</label>
+                <input type="text" class="form-control" placeholder="Doctor name, ID..." />
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Status</label>
+                <select class="form-select">
+                    <option>All</option>
+                    <option>Paid</option>
+                    <option>Pending</option>
+                    <option>Failed</option>
+                    <option>Refunded</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Date</label>
+                <input type="date" class="form-control" />
+            </div>
+            <div class="col-md-2 d-grid">
+                <button type="submit" class="btn btn-primary">Filter</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Payment ID</th>
+                        <th>Doctor</th>
+                        <th>Appointment</th>
+                        <th>Amount</th>
+                        <th>Method</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                        <th>Invoice</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>#P001</td>
+                        <td>Dr. Sarah Johnson</td>
+                        <td>#A1001</td>
+                        <td><strong>LKR 3,000</strong></td>
+                        <td><i class="bi bi-credit-card"></i> Credit Card</td>
+                        <td><span class="badge bg-success">Paid</span></td>
+                        <td>Aug 18, 2025</td>
+                        <td>
+                            <a href="#" class="btn btn-sm btn-outline-info">
+                                <i class="bi bi-download"></i> Receipt
+                            </a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>#P002</td>
+                        <td>Dr. Michael Chen</td>
+                        <td>#A1002</td>
+                        <td><strong>LKR 5,000</strong></td>
+                        <td><i class="bi bi-wallet"></i> Cash</td>
+                        <td><span class="badge bg-warning">Pending</span></td>
+                        <td>Aug 20, 2025</td>
+                        <td>
+                            <a href="#" class="btn btn-sm btn-outline-secondary disabled">
+                                <i class="bi bi-file-earmark"></i> Awaiting
+                            </a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>#P003</td>
+                        <td>Dr. Emily Rodriguez</td>
+                        <td>#A1003</td>
+                        <td><strong>LKR 2,500</strong></td>
+                        <td><i class="bi bi-paypal"></i> PayPal</td>
+                        <td><span class="badge bg-danger">Failed</span></td>
+                        <td>Aug 21, 2025</td>
+                        <td>
+                            <a href="#" class="btn btn-sm btn-outline-danger">
+                                <i class="bi bi-exclamation-circle"></i> Retry
+                            </a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <nav class="d-flex justify-content-center mt-4">
+        <ul class="pagination">
+            <li class="page-item disabled"><a class="page-link">Previous</a></li>
+            <li class="page-item active"><a class="page-link">1</a></li>
+            <li class="page-item"><a class="page-link">2</a></li>
+            <li class="page-item"><a class="page-link">3</a></li>
+            <li class="page-item"><a class="page-link">Next</a></li>
+        </ul>
+    </nav>
+</div>
+
+@section Styles {
+    <style>
+        .summary-card {
+            border-radius: 1rem;
+            transition: transform .2s ease, box-shadow .2s ease;
+        }
+
+            .summary-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 24px rgba(0,0,0,0.1);
+            }
+
+        .table th {
+            font-weight: 600;
+        }
+
+        .badge {
+            font-size: 0.8rem;
+            padding: 0.5em 0.7em;
+        }
+    </style>
+}

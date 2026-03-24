@@ -1,0 +1,180 @@
+﻿@{
+    ViewData["Title"] = "Analytics";
+    Layout = "_AdminLayout";
+}
+
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold text-dark">
+            <i class="bi bi-bar-chart-line-fill me-2 text-primary"></i> Admin Analytics Dashboard
+        </h2>
+        <button class="btn btn-outline-primary shadow-sm">
+            <i class="bi bi-download me-2"></i> Export Report
+        </button>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 text-center p-3">
+                <i class="bi bi-people-fill text-primary fs-2 mb-2"></i>
+                <h4 class="fw-bold">8</h4>
+                <p class="text-muted mb-0">Total Patients</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 text-center p-3">
+                <i class="bi bi-calendar2-check text-success fs-2 mb-2"></i>
+                <h4 class="fw-bold">12</h4>
+                <p class="text-muted mb-0">Appointments This Month</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 text-center p-3">
+                <i class="bi bi-cash-coin text-warning fs-2 mb-2"></i>
+                <h4 class="fw-bold">$4,300</h4>
+                <p class="text-muted mb-0">Revenue</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 text-center p-3">
+                <i class="bi bi-chat-dots-fill text-danger fs-2 mb-2"></i>
+                <h4 class="fw-bold">4.8 ★</h4>
+                <p class="text-muted mb-0">Avg. Patient Feedback</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <div class="col-lg-8">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-white fw-bold">
+                    Patient Visits Trend
+                </div>
+                <div class="card-body">
+                    <canvas id="visitsChart" height="120"></canvas>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-white fw-bold">
+                    Appointment Status
+                </div>
+                <div class="card-body">
+                    <canvas id="statusChart" height="250"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-6">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-white fw-bold">
+                    Top Performing Doctors
+                </div>
+                <div class="card-body">
+                    <table class="table table-hover align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Doctor</th>
+                                <th>Specialty</th>
+                                <th>Appointments</th>
+                                <th>Rating</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><i class="bi bi-person-circle me-2 text-primary"></i>Dr. Emily Carter</td>
+                                <td>Cardiology</td>
+                                <td>320</td>
+                                <td><span class="badge bg-success">4.9 ★</span></td>
+                            </tr>
+                            <tr>
+                                <td><i class="bi bi-person-circle me-2 text-warning"></i>Dr. John Smith</td>
+                                <td>Dermatology</td>
+                                <td>280</td>
+                                <td><span class="badge bg-success">4.8 ★</span></td>
+                            </tr>
+                            <tr>
+                                <td><i class="bi bi-person-circle me-2 text-danger"></i>Dr. Sarah Lee</td>
+                                <td>Neurology</td>
+                                <td>265</td>
+                                <td><span class="badge bg-success">4.7 ★</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-white fw-bold">
+                    Recent Activity
+                </div>
+                <div class="card-body">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item">
+                            <i class="bi bi-check-circle-fill text-success me-2"></i> Appointment completed:
+                            <strong>Daniel W.</strong> with <strong>Dr. Emily</strong>
+                            <span class="text-muted float-end">2 hrs ago</span>
+                        </li>
+                        <li class="list-group-item">
+                            <i class="bi bi-calendar2-x-fill text-danger me-2"></i> Appointment cancelled:
+                            <strong>Olivia M.</strong> with <strong>Dr. John</strong>
+                            <span class="text-muted float-end">5 hrs ago</span>
+                        </li>
+                        <li class="list-group-item">
+                            <i class="bi bi-person-plus-fill text-primary me-2"></i> New patient registered:
+                            <strong>Ethan Clark</strong>
+                            <span class="text-muted float-end">1 day ago</span>
+                        </li>
+                        <li class="list-group-item">
+                            <i class="bi bi-cash-coin text-warning me-2"></i> Payment processed:
+                            <strong>$350</strong> by <strong>Daniel W.</strong>
+                            <span class="text-muted float-end">2 days ago</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        const ctx1 = document.getElementById('visitsChart').getContext('2d');
+        new Chart(ctx1, {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                datasets: [{
+                    label: 'Patient Visits',
+                    data: [450, 520, 610, 700, 850, 920],
+                    borderColor: '#0d6efd',
+                    backgroundColor: 'rgba(13,110,253,0.2)',
+                    fill: true,
+                    tension: 0.3,
+                    pointRadius: 5,
+                    pointBackgroundColor: '#0d6efd'
+                }]
+            },
+            options: { responsive: true, plugins: { legend: { display: true } } }
+        });
+
+        const ctx2 = document.getElementById('statusChart').getContext('2d');
+        new Chart(ctx2, {
+            type: 'pie',
+            data: {
+                labels: ['Upcoming', 'Completed', 'Cancelled'],
+                datasets: [{
+                    data: [45, 40, 15],
+                    backgroundColor: ['#ffc107', '#198754', '#dc3545']
+                }]
+            },
+            options: { responsive: true }
+        });
+    </script>
+}

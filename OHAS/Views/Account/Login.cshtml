@@ -1,0 +1,117 @@
+﻿@{
+    Layout = "~/Views/Shared/_AuthLayout.cshtml";
+}
+
+<div class="d-flex vh-100">
+    <div class="col-6 d-none d-md-block login-image"></div>
+
+    <div class="col-md-6 col-12 d-flex justify-content-center align-items-center">
+        <div class="login-card w-75">
+
+            <div class="text-center mb-4">
+                <div class="icon-circle mx-auto mb-3">
+                    <i class="bi bi-heart-pulse-fill fs-2 text-white"></i>
+                </div>
+                <h3 class="fw-bold">MediCare</h3>
+                <p class="text-muted">Secure access to patient records and medical services</p>
+            </div>
+
+            <form asp-action="Login" asp-controller="Account" method="post">
+                <div class="mb-3">
+                    <label class="form-label">Email Address</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                        <input type="email" name="email" class="form-control" placeholder="Enter your email" required />
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Password</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                        <input type="password" name="password" class="form-control" placeholder="••••••" required />
+                        <button type="button" class="btn btn-outline-secondary toggle-password">
+                            <i class="bi bi-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-end mb-3">
+                    <a asp-controller="Account" asp-action="ForgotPassword" class="text-decoration-none">
+                        Forgot password?
+                    </a>
+                </div>
+
+
+                <button type="submit" class="btn btn-primary w-100 py-2">Login to Portal</button>
+            </form>
+
+            <div class="text-center mt-3">
+                <small>
+                    Don't have an account?
+                    <a asp-controller="Account" asp-action="Register">Register now</a>
+                </small>
+            </div>
+            <footer class="text-center mt-4 text-muted small">
+                <p>&copy; 2025 MediCare Pvt Ltd. All rights reserved.</p>
+                <a asp-controller="Home" asp-action="Privacy" class="me-2">Privacy Policy</a>
+                <a asp-controller="Home" asp-action="TermsOfService" class="me-2">Terms of Service</a>
+                <a asp-controller="Home" asp-action="Support" class="ms-2">Support</a>
+            </footer>
+
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        .login-image {
+            background: linear-gradient(rgba(58, 87, 232, 0.2), rgba(0, 198, 255, 0.2)), url('/images/pexels-n-voitkevich-5843449.jpg') no-repeat center center;
+            background-size: cover;
+        }
+
+
+
+        .login-card {
+            max-width: 420px;
+        }
+
+        .icon-circle {
+            background: #3a57e8;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .input-group-text {
+            background: #f8f9fa;
+        }
+
+        .toggle-password {
+            border: none;
+        }
+    </style>
+}
+
+@section Scripts {
+    <script>
+        document.querySelectorAll('.toggle-password').forEach(btn => {
+            btn.addEventListener('click', function () {
+                const input = this.parentElement.querySelector('input');
+                const icon = this.querySelector('i');
+                if (input.type === "password") {
+                    input.type = "text";
+                    icon.classList.remove("bi-eye");
+                    icon.classList.add("bi-eye-slash");
+                } else {
+                    input.type = "password";
+                    icon.classList.remove("bi-eye-slash");
+                    icon.classList.add("bi-eye");
+                }
+            });
+        });
+    </script>
+}

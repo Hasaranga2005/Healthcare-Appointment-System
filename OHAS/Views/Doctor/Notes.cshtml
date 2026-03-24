@@ -1,0 +1,108 @@
+﻿@model IEnumerable<OHAS.Models.ConsultationNote>
+@{
+    ViewData["Title"] = "Consultation Notes";
+    Layout = "~/Views/Shared/_DoctorLayout.cshtml";
+}
+
+<div class="container-fluid py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap">
+        <h2 class="fw-bold mb-2">Consultation Notes</h2>
+        <div class="d-flex gap-2 flex-wrap">
+            <input type="text" class="form-control w-md-25 mb-2" id="noteSearch" placeholder="🔍 Search notes..." />
+            <button class="btn btn-success mb-2 fw-bold shadow-sm"><i class="bi bi-plus-circle me-2"></i> Add Note</button>
+        </div>
+    </div>
+
+    <div class="row mb-4 g-3">
+        <div class="col-md-3">
+            <div class="card shadow-lg p-3 text-center border-start border-4 border-primary">
+                <h6>Total Notes</h6>
+                <h2 class="text-primary fw-bold">@Model.Count()</h2>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow-lg p-3 text-center border-start border-4 border-success">
+                <h6>Follow-ups</h6>
+                <h2 class="text-success fw-bold">@Model.Count(n => !string.IsNullOrEmpty(n.FollowUp))</h2>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow-lg p-3 text-center border-start border-4 border-warning">
+                <h6>Recent Notes</h6>
+                <h2 class="text-warning fw-bold">@Model.Count(n => n.CreatedAt >= DateTime.Now.AddDays(-7))</h2>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow-lg p-3 text-center border-start border-4 border-danger">
+                <h6>Patients Covered</h6>
+                <h2 class="text-danger fw-bold">@Model.Select(n => n.PatientId).Distinct().Count()</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        @foreach (var note in Model.OrderByDescending(n => n.CreatedAt))
+        {
+            <div class="col-lg-4 col-md-6">
+                <div class="note-card shadow-lg p-4 position-relative h-100 d-flex flex-column justify-content-between">
+                    <div>
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <div>
+                                <h5 class="mb-1">@note.Patient.FirstName @note.Patient.LastName</h5>
+                                <small class="text-muted">Doctor: @note.Doctor.FirstName @note.Doctor.LastName</small>
+                            </div>
+                            <span class="badge bg-primary">@note.CreatedAt.ToString("MMM dd, yyyy")</span>
+                        </div>
+                        <hr />
+                        <p class="text-truncate-3">@note.Content</p>
+                    </div>
+                    @if (!string.IsNullOrEmpty(note.FollowUp))
+                    {
+                        <div class="alert alert-info mt-3 mb-0 small">
+                            <strong>Follow-up:</strong> @note.FollowUp
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        .note-card {
+            background: #fff;
+            border-radius: 12px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+            .note-card:hover {
+                transform: translateY(-6px);
+                box-shadow: 0 15px 30px rgba(0,0,0,0.18);
+            }
+
+        .text-truncate-3 {
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .card.border-start {
+            border-left-width: 0.5rem !important;
+        }
+    </style>
+}
+
+@section Scripts {
+    <script>
+        document.getElementById("noteSearch").addEventListener("keyup", function () {
+            var value = this.value.toLowerCase();
+            document.querySelectorAll(".note-card").forEach(function(card){
+                card.style.display = card.textContent.toLowerCase().includes(value) ? "" : "none";
+            });
+        });
+    </script>
+}

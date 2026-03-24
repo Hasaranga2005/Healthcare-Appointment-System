@@ -1,0 +1,113 @@
+﻿@{
+    ViewData["Title"] = "Register";
+    Layout = "~/Views/Shared/_AuthLayout.cshtml";
+}
+
+<div class="d-flex vh-100">
+    <div class="col-6 d-none d-md-block register-image"></div>
+
+    <div class="col-md-6 col-12 d-flex justify-content-center align-items-center">
+        <div class="register-card w-75">
+
+            <div class="text-center mb-4">
+                <div class="icon-circle mx-auto mb-3">
+                    <i class="bi bi-heart-pulse-fill fs-2 text-white"></i>
+                </div>
+                <h3 class="fw-bold">Create Account</h3>
+                <p class="text-muted">Join our healthcare platform</p>
+            </div>
+
+            <form asp-action="Register" asp-controller="Account" method="post">
+                <div class="row g-2">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">First Name</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-person"></i></span>
+                            <input type="text" name="FirstName" class="form-control" placeholder="John" required />
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Last Name</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-person"></i></span>
+                            <input type="text" name="LastName" class="form-control" placeholder="Doe" required />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Email Address</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                        <input type="email" name="Email" class="form-control" placeholder="john.doe@example.com" required />
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Password</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                        <input type="password" name="Password" class="form-control" placeholder="••••••" required />
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Confirm Password</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                        <input type="password" name="ConfirmPassword" class="form-control" placeholder="••••••" required />
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Role</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-people"></i></span>
+                        <select name="Role" class="form-select" required>
+                            <option value="">Select a role</option>
+                            <option value="Patient">Patient</option>
+                            <option value="Doctor">Doctor</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100 py-2">Register</button>
+            </form>
+
+            <div class="text-center mt-3">
+                <small>
+                    Already have an account?
+                    <a asp-controller="Account" asp-action="Login">Login</a>
+                </small>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        .register-image {
+            background: url('/images/pexels-n-voitkevich-7615574.jpg') no-repeat center center;
+            background-size: cover;
+        }
+
+        .register-card {
+            max-width: 500px;
+            background: #fff;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+        }
+
+        .icon-circle {
+            background: #3a57e8;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+}

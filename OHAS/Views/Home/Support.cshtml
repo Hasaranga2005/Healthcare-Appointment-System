@@ -1,0 +1,114 @@
+﻿@{
+    ViewData["Title"] = "Support";
+    Layout = "~/Views/Shared/_AuthLayout.cshtml";
+}
+
+<div class="d-flex vh-100 justify-content-center align-items-center bg-light">
+    <div class="support-card shadow-lg p-5">
+
+        <div class="text-center mb-4">
+            <div class="icon-circle mx-auto mb-3">
+                <i class="bi bi-headset fs-2 text-white"></i>
+            </div>
+            <h2 class="fw-bold mb-2">Support Center</h2>
+            <p class="text-secondary">We’re here to help you with any questions or issues</p>
+        </div>
+
+        <div class="support-content mb-4">
+            <h5>1. Contact Us</h5>
+            <p>If you need assistance, reach out to us through any of the following channels:</p>
+            <ul>
+                <li>Email: <a href="mailto:support@medicare.com">support@medicare.com</a></li>
+                <li>Phone: +1 (800) 123-4567</li>
+                <li>Live Chat: Available Mon–Fri, 9AM–6PM</li>
+            </ul>
+
+            <h5>2. Frequently Asked Questions</h5>
+            <p>Here are some common questions we receive:</p>
+            <ul>
+                <li>
+                    <strong>Q:</strong> How do I reset my password?<br />
+                    <strong>A:</strong> Click on <em>Forgot Password</em> on the login page and follow the instructions.
+                </li>
+                <li>
+                    <strong>Q:</strong> How do I update my account information?<br />
+                    <strong>A:</strong> Login to your account, go to <em>Profile Settings</em>, and update your details.
+                </li>
+                <li>
+                    <strong>Q:</strong> Who can access my medical records?<br />
+                    <strong>A:</strong> Only authorized healthcare providers and you have access to your records, as outlined in our Privacy Policy.
+                </li>
+            </ul>
+
+            <h5>3. Response Time</h5>
+            <p>We aim to respond to all support inquiries within 24–48 hours during business days.</p>
+        </div>
+
+        <div class="text-center mt-3">
+            <a asp-controller="Account" asp-action="Login" class="btn btn-primary px-4">Back to Login</a>
+        </div>
+
+        <footer class="text-center mt-4 pt-3 border-top text-muted small">
+            <p class="mb-1">&copy; 2025 MediCare Pvt Ltd. All rights reserved.</p>
+            <a asp-controller="Home" asp-action="Privacy" class="me-3">Privacy Policy</a>
+            <a asp-controller="Home" asp-action="TermsOfService" class="me-3">Terms of Service</a>
+            <a asp-controller="Home" asp-action="Support">Support</a>
+        </footer>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+
+        .support-card {
+            background: #fff;
+            border-radius: 12px;
+            max-width: 900px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .icon-circle {
+            background: #3a57e8;
+            border-radius: 50%;
+            width: 65px;
+            height: 65px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .support-content h5 {
+            font-weight: 600;
+            margin-top: 25px;
+            color: #333;
+        }
+
+        .support-content p,
+        .support-content li {
+            margin-bottom: 15px;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .support-content ul {
+            padding-left: 20px;
+        }
+
+        a {
+            color: #3a57e8;
+            text-decoration: none;
+        }
+
+            a:hover {
+                text-decoration: underline;
+            }
+
+        footer {
+            margin-top: 30px;
+        }
+    </style>
+}

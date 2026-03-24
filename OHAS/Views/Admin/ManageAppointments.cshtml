@@ -1,0 +1,174 @@
+﻿@{
+    ViewData["Title"] = "Manage Appointments";
+    Layout = "_AdminLayout";
+}
+
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold text-dark">
+            <i class="bi bi-calendar2-check-fill me-2 text-primary"></i> Manage Appointments
+        </h2>
+        <button class="btn btn-primary shadow-sm">
+            <i class="bi bi-plus-circle-fill me-2"></i> New Appointment
+        </button>
+    </div>
+
+    <div class="row mb-3">
+        <div class="col-md-3 mb-2">
+            <div class="input-group">
+                <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+                <input type="text" class="form-control" placeholder="Search by patient, doctor, or ID...">
+            </div>
+        </div>
+        <div class="col-md-2 mb-2">
+            <select class="form-select">
+                <option selected>All Doctors</option>
+                <option>Dr. Emily Carter</option>
+                <option>Dr. John Smith</option>
+                <option>Dr. Sarah Lee</option>
+            </select>
+        </div>
+        <div class="col-md-2 mb-2">
+            <select class="form-select">
+                <option selected>Status</option>
+                <option>Upcoming</option>
+                <option>Completed</option>
+                <option>Cancelled</option>
+            </select>
+        </div>
+        <div class="col-md-2 mb-2">
+            <input type="date" class="form-control" />
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body">
+            <table class="table table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>#</th>
+                        <th>Patient</th>
+                        <th>Doctor</th>
+                        <th>Date & Time</th>
+                        <th>Status</th>
+                        <th>Reason</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <img src="https://i.pravatar.cc/40?img=15" class="rounded-circle me-2" width="40" height="40" alt="patient" />
+                                <div>
+                                    <div class="fw-semibold">Daniel Williams</div>
+                                    <small class="text-muted">ID: PAT-2001</small>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <img src="https://i.pravatar.cc/40?img=33" class="rounded-circle me-2" width="40" height="40" alt="doctor" />
+                                <div>
+                                    <div class="fw-semibold">Dr. Emily Carter</div>
+                                    <small class="text-muted">Cardiology</small>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div>Mar 10, 2025</div>
+                            <small class="text-muted">10:30 AM</small>
+                        </td>
+                        <td><span class="badge bg-warning text-dark px-3 py-2">Upcoming</span></td>
+                        <td>Chest Pain</td>
+                        <td class="text-end">
+                            <button class="btn btn-sm btn-outline-info me-1" title="View"><i class="bi bi-eye"></i></button>
+                            <button class="btn btn-sm btn-outline-primary me-1" title="Reschedule"><i class="bi bi-clock-history"></i></button>
+                            <button class="btn btn-sm btn-outline-danger" title="Cancel"><i class="bi bi-x-circle"></i></button>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>2</td>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <img src="https://i.pravatar.cc/40?img=16" class="rounded-circle me-2" width="40" height="40" alt="patient" />
+                                <div>
+                                    <div class="fw-semibold">Olivia Martinez</div>
+                                    <small class="text-muted">ID: PAT-2002</small>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <img src="https://i.pravatar.cc/40?img=34" class="rounded-circle me-2" width="40" height="40" alt="doctor" />
+                                <div>
+                                    <div class="fw-semibold">Dr. John Smith</div>
+                                    <small class="text-muted">Dermatology</small>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div>Mar 01, 2025</div>
+                            <small class="text-muted">02:00 PM</small>
+                        </td>
+                        <td><span class="badge bg-success px-3 py-2">Completed</span></td>
+                        <td>Skin Allergy</td>
+                        <td class="text-end">
+                            <button class="btn btn-sm btn-outline-info me-1"><i class="bi bi-eye"></i></button>
+                            <button class="btn btn-sm btn-outline-secondary me-1" disabled><i class="bi bi-clock-history"></i></button>
+                            <button class="btn btn-sm btn-outline-danger"><i class="bi bi-x-circle"></i></button>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>3</td>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <img src="https://i.pravatar.cc/40?img=17" class="rounded-circle me-2" width="40" height="40" alt="patient" />
+                                <div>
+                                    <div class="fw-semibold">Ethan Clark</div>
+                                    <small class="text-muted">ID: PAT-2003</small>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <img src="https://i.pravatar.cc/40?img=35" class="rounded-circle me-2" width="40" height="40" alt="doctor" />
+                                <div>
+                                    <div class="fw-semibold">Dr. Sarah Lee</div>
+                                    <small class="text-muted">Neurology</small>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div>Feb 27, 2025</div>
+                            <small class="text-muted">09:00 AM</small>
+                        </td>
+                        <td><span class="badge bg-danger px-3 py-2">Cancelled</span></td>
+                        <td>Migraine</td>
+                        <td class="text-end">
+                            <button class="btn btn-sm btn-outline-info me-1"><i class="bi bi-eye"></i></button>
+                            <button class="btn btn-sm btn-outline-primary me-1"><i class="bi bi-clock-history"></i></button>
+                            <button class="btn btn-sm btn-outline-danger"><i class="bi bi-x-circle"></i></button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="d-flex justify-content-between align-items-center mt-3">
+                <small class="text-muted">Showing 1 to 3 of 65 entries</small>
+                <nav>
+                    <ul class="pagination pagination-sm mb-0">
+                        <li class="page-item disabled"><a class="page-link">Prev</a></li>
+                        <li class="page-item active"><a class="page-link">1</a></li>
+                        <li class="page-item"><a class="page-link">2</a></li>
+                        <li class="page-item"><a class="page-link">3</a></li>
+                        <li class="page-item"><a class="page-link">Next</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+</div>

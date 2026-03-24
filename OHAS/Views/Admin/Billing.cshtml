@@ -1,0 +1,169 @@
+﻿@{
+    ViewData["Title"] = "Billing & Payments";
+    Layout = "_AdminLayout";
+}
+
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold text-dark">
+            <i class="bi bi-wallet2 me-2 text-success"></i> Billing & Payments
+        </h2>
+        <div>
+            <button class="btn btn-outline-success shadow-sm me-2">
+                <i class="bi bi-download me-1"></i> Export CSV
+            </button>
+            <button class="btn btn-outline-primary shadow-sm">
+                <i class="bi bi-printer me-1"></i> Print Report
+            </button>
+        </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 p-3 text-center">
+                <i class="bi bi-people-fill fs-2 text-primary mb-2"></i>
+                <h4 class="fw-bold">$1,250,000</h4>
+                <p class="text-muted mb-0">Total Revenue</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 p-3 text-center">
+                <i class="bi bi-check-circle-fill fs-2 text-success mb-2"></i>
+                <h4 class="fw-bold">1,950</h4>
+                <p class="text-muted mb-0">Paid Invoices</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 p-3 text-center">
+                <i class="bi bi-x-circle-fill fs-2 text-danger mb-2"></i>
+                <h4 class="fw-bold">120</h4>
+                <p class="text-muted mb-0">Pending Payments</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow-sm border-0 p-3 text-center">
+                <i class="bi bi-clock-history fs-2 text-warning mb-2"></i>
+                <h4 class="fw-bold">7 days</h4>
+                <p class="text-muted mb-0">Avg. Payment Time</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0 mb-4 p-3">
+        <div class="row g-3 align-items-center">
+            <div class="col-md-3">
+                <input type="text" class="form-control" placeholder="Search Patient or Invoice #">
+            </div>
+            <div class="col-md-3">
+                <input type="date" class="form-control">
+            </div>
+            <div class="col-md-3">
+                <select class="form-select">
+                    <option selected>Status: All</option>
+                    <option>Paid</option>
+                    <option>Pending</option>
+                    <option>Overdue</option>
+                </select>
+            </div>
+            <div class="col-md-3 text-end">
+                <button class="btn btn-primary"><i class="bi bi-funnel me-1"></i> Apply Filter</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Invoice #</th>
+                            <th>Patient</th>
+                            <th>Date</th>
+                            <th>Doctor</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Payment Method</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#INV-001</td>
+                            <td>John Doe</td>
+                            <td>Aug 1, 2025</td>
+                            <td>Dr. Emily Carter</td>
+                            <td>$450</td>
+                            <td><span class="badge bg-success">Paid</span></td>
+                            <td>Credit Card</td>
+                            <td>
+                                <button class="btn btn-sm btn-outline-primary"><i class="bi bi-eye"></i></button>
+                                <button class="btn btn-sm btn-outline-secondary"><i class="bi bi-download"></i></button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#INV-002</td>
+                            <td>Olivia Smith</td>
+                            <td>Aug 2, 2025</td>
+                            <td>Dr. John Smith</td>
+                            <td>$320</td>
+                            <td><span class="badge bg-warning text-dark">Pending</span></td>
+                            <td>Cash</td>
+                            <td>
+                                <button class="btn btn-sm btn-outline-primary"><i class="bi bi-eye"></i></button>
+                                <button class="btn btn-sm btn-outline-secondary"><i class="bi bi-download"></i></button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#INV-003</td>
+                            <td>Ethan Clark</td>
+                            <td>Aug 3, 2025</td>
+                            <td>Dr. Sarah Lee</td>
+                            <td>$600</td>
+                            <td><span class="badge bg-danger">Overdue</span></td>
+                            <td>Bank Transfer</td>
+                            <td>
+                                <button class="btn btn-sm btn-outline-primary"><i class="bi bi-eye"></i></button>
+                                <button class="btn btn-sm btn-outline-secondary"><i class="bi bi-download"></i></button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0 mb-4 p-3">
+        <div class="card-header bg-white fw-bold">
+            Monthly Revenue Overview
+        </div>
+        <div class="card-body">
+            <canvas id="revenueChart" height="100"></canvas>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        const ctx = document.getElementById('revenueChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                datasets: [{
+                    label: 'Revenue ($)',
+                    data: [12000, 15000, 18000, 22000, 25000, 28000],
+                    backgroundColor: 'rgba(13,110,253,0.7)',
+                    borderRadius: 6,
+                    barThickness: 25
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { display: false } },
+                scales: { y: { beginAtZero: true } }
+            }
+        });
+    </script>
+}
